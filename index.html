@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Cloud — High-Performance Serverless Deployments</title>
+    <meta name="description" content="Deploy your containers in seconds with Antigravity Cloud. Zero configuration, global scale, and developer-centric serverless hosting.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <span class="logo-icon">▲</span> Antigravity <span class="logo-highlight">Cloud</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#docs" class="nav-link">Docs</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#" class="btn btn-secondary">Sign In</a>
+                <a href="#" class="btn btn-primary">Start Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <span class="badge">Introducing v2.0 Platform</span>
+            <h1 class="hero-title">Deploy containers with <span class="text-gradient">zero gravity</span></h1>
+            <p class="hero-subtitle">Experience lightning-fast global deployments, instant autoscaling, and fully managed Nginx infrastructure without complex configuration.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary btn-large" id="cta-deploy-now">Deploy in 60s</a>
+                <a href="#" class="btn btn-secondary btn-large">View Documentation</a>
+            </div>
+            
+            <!-- Dashboard Preview (Glassmorphic) -->
+            <div class="dashboard-preview">
+                <div class="dashboard-header">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="window-address">antigravity.cloud/console</div>
+                </div>
+                <div class="dashboard-body">
+                    <div class="terminal-line"><span class="t-prompt">$</span> gcloud run deploy --image gcr.io/antigravity/landing-page</div>
+                    <div class="terminal-line success"><span class="t-success">✔</span> Deploying container to Cloud Run service [landing-page]...</div>
+                    <div class="terminal-line success"><span class="t-success">✔</span> Routing traffic...</div>
+                    <div class="terminal-line highlight"><span class="t-highlight">Service URL:</span> https://landing-page-xyz-uc.a.run.app</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <h2 class="section-title">Engineered for absolute performance</h2>
+            <p class="section-subtitle">Everything you need to host containerized workloads globally with zero operational overhead.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Provisioning</h3>
+                    <p>Go from local source code to a live production container URL in under a minute with automated builds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Autoscale to Zero</h3>
+                    <p>Scale down automatically to zero when there is no traffic, saving costs, and scale up instantly to handle spikes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure by Default</h3>
+                    <p>Automatic SSL certificates, container isolation, and granular IAM integrations keep your workloads highly secure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Antigravity Cloud. All rights reserved. Powered by Google Cloud Run.</p>
+        </div>
+    </footer>
+</body>
+</html>
