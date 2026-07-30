@@ -78,3 +78,63 @@ gcloud run deploy antigravity-landing-page \
     --region us-central1 \
     --allow-unauthenticated
 ```
+
+---
+
+## Deploying using a Custom Service Account
+
+To deploy using a custom service account with minimal or specific permissions, follow these steps:
+
+### 1. Create the Service Account
+
+```bash
+gcloud iam service-accounts create cloud-run-builder \
+    --description="Service account for Cloud Run deployments" \
+    --display-name="Cloud Run Builder"
+```
+
+### 2. Grant Required IAM Roles
+
+Replace `YOUR_PROJECT_ID` with your Google Cloud Project ID in the commands below:
+
+```bash
+# Grant Owner role (or separate individual roles if preferred)
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+    --member="serviceAccount:cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/owner"
+
+# Grant Cloud Build Developer permissions to your custom SA
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+    --member="serviceAccount:cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/cloudbuild.builds.builder"
+
+# Grant Service Account User on itself (required for Cloud Build execution)
+gcloud iam service-accounts add-iam-policy-binding \
+    cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com \
+    --member="serviceAccount:cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/iam.serviceAccountUser"
+
+# Storage Admin (to stage source code in standard Google Cloud storage buckets during build)
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+    --member="serviceAccount:cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/storage.admin"
+
+# Artifact Registry Writer (to push the built container image)
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+    --member="serviceAccount:cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/artifactregistry.writer"
+```
+
+### 3. Deploy with the Service Account
+
+To run deployments under this custom service account, append the `--service-account` flag to your `gcloud run deploy` command:
+
+```bash
+gcloud run deploy antigravity-landing-page \
+    --source . \
+    --service-account="cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --platform managed \
+    --region us-central1 \
+    --allow-unauthenticated
+```
+
