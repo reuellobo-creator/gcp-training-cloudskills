@@ -1,6 +1,6 @@
-# Deploying to Google Cloud Run
+# Antigravity Cloud Landing Page — Deploying to Google Cloud Run
 
-This landing page is dockerized and ready to be hosted on Google Cloud Run. Below are the steps and commands to build, push, and deploy.
+This landing page is dockerized, modern, and ready to be hosted on Google Cloud Run. Below are the steps and commands to build, push, and deploy.
 
 ## Prerequisites
 
