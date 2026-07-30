@@ -1,4 +1,4 @@
-# Antigravity Cloud Landing Page — Deploying to Google Cloud Run
+# CloudSkills Landing Page — Deploying to Google Cloud Run
 
 This landing page is dockerized, modern, and ready to be hosted on Google Cloud Run. Below are the steps and commands to build, push, and deploy.
 
@@ -27,7 +27,7 @@ Cloud Build compiles your Docker image directly in the cloud, removing the need 
 
 ```bash
 # 1. Build and deploy using a single command
-gcloud run deploy antigravity-landing-page \
+gcloud run deploy cloudskills-landing-page \
     --source . \
     --platform managed \
     --region us-central1 \
@@ -46,10 +46,10 @@ If you prefer to build the container locally using Docker first, follow these st
 
 Create a repository in Artifact Registry:
 ```bash
-gcloud artifacts repositories create antigravity-repo \
+gcloud artifacts repositories create cloudskills-repo \
     --repository-format=docker \
     --location=us-central1 \
-    --description="Docker repository for Antigravity Cloud"
+    --description="Docker repository for CloudSkills"
 ```
 
 Configure Docker to use your gcloud credentials:
@@ -60,20 +60,20 @@ gcloud auth configure-docker us-central1-docker.pkg.dev
 ### 2. Build and Tag the Image
 
 ```bash
-docker build -t us-central1-docker.pkg.dev/YOUR_PROJECT_ID/antigravity-repo/landing-page:latest .
+docker build -t us-central1-docker.pkg.dev/YOUR_PROJECT_ID/cloudskills-repo/landing-page:latest .
 ```
 
 ### 3. Push the Image to Artifact Registry
 
 ```bash
-docker push us-central1-docker.pkg.dev/YOUR_PROJECT_ID/antigravity-repo/landing-page:latest
+docker push us-central1-docker.pkg.dev/YOUR_PROJECT_ID/cloudskills-repo/landing-page:latest
 ```
 
 ### 4. Deploy to Cloud Run
 
 ```bash
-gcloud run deploy antigravity-landing-page \
-    --image us-central1-docker.pkg.dev/YOUR_PROJECT_ID/antigravity-repo/landing-page:latest \
+gcloud run deploy cloudskills-landing-page \
+    --image us-central1-docker.pkg.dev/YOUR_PROJECT_ID/cloudskills-repo/landing-page:latest \
     --platform managed \
     --region us-central1 \
     --allow-unauthenticated
@@ -130,7 +130,7 @@ gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
 To run deployments under this custom service account, append the `--service-account` flag to your `gcloud run deploy` command:
 
 ```bash
-gcloud run deploy antigravity-landing-page \
+gcloud run deploy cloudskills-landing-page \
     --source . \
     --service-account="cloud-run-builder@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
     --platform managed \
